@@ -13,7 +13,6 @@ class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
 
-
 class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
 
@@ -53,7 +52,6 @@ class LoginView(APIView):
 
         return response
 
-
 class RefreshView(APIView):
     permission_classes = [permissions.AllowAny]
 
@@ -79,7 +77,6 @@ class RefreshView(APIView):
             samesite=cookie_samesite,
         )
         return response
-
 
 class LogoutView(APIView):
     permission_classes = [permissions.IsAuthenticated]

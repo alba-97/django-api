@@ -5,13 +5,11 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from .serializers import ProjectSerializer
 
-
 class ProjectPagination(PageNumberPagination):
     page_size = 5
 
     def get_paginated_response(self, data):
         return Response({'data': data, 'total': self.page.paginator.count})
-
 
 class ProjectViewSet(viewsets.ModelViewSet):
     queryset = Project.objects.all().prefetch_related('tasks')
