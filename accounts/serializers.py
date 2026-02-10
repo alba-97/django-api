@@ -1,8 +1,8 @@
 from django.contrib.auth import get_user_model
+from django.db import IntegrityError
 from rest_framework import serializers
 
 User = get_user_model()
-
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -26,8 +26,20 @@ class RegisterSerializer(serializers.ModelSerializer):
         read_only_fields = ('id',)
 
     def create(self, validated_data):
-        return User.objects.create_user(
-            username=validated_data.get('username'),
-            email=validated_data.get('email', ''),
-            password=validated_data.get('password'),
-        )
+        try:
+            return User.objects.create_user(
+                username=validated_data.get('username'),
+                email=validated_data.get('email', ''),
+                password=validated_data.get('password'),
+            )
+        except IntegrityError:
+            errors = {}
+            email = validated_data.get('email')
+            username = validated_data.get('username')
+
+            if email and User.objects.filter(email__iexact=email).exists():
+                errors['email'] = ['A user with that email already exists.']
+            if username and User.objects.filter(username__iexact=username).exists():
+                errors['username'] = ['A user with that username already exists.']
+
+            raise serializers.ValidationError(errors or {'detail': 'Unable to register user.'})
