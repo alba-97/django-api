@@ -12,9 +12,11 @@ User = get_user_model()
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
+    authentication_classes = []
 
 class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
+    authentication_classes = []
 
     def post(self, request, *args, **kwargs):
         serializer = TokenObtainPairSerializer(data=request.data)
@@ -54,6 +56,7 @@ class LoginView(APIView):
 
 class RefreshView(APIView):
     permission_classes = [permissions.AllowAny]
+    authentication_classes = []
 
     def post(self, request, *args, **kwargs):
         refresh_cookie_name = getattr(settings, 'JWT_REFRESH_COOKIE', 'refresh')
@@ -79,7 +82,8 @@ class RefreshView(APIView):
         return response
 
 class LogoutView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
 
     def post(self, request, *args, **kwargs):
         refresh_cookie_name = getattr(settings, 'JWT_REFRESH_COOKIE', 'refresh')
